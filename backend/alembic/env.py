@@ -17,6 +17,15 @@ from app.core.database import Base
 
 # Import all models here so Alembic can detect them
 from app.auth.models import User  # noqa: F401
+from app.business.models import Business  # noqa: F401
+from app.supplier.models import Supplier  # noqa: F401
+from app.creator.models import Creator  # noqa: F401
+from app.message.models import Conversation, Message  # noqa: F401
+from app.campaign.models import Campaign, CampaignInvitation  # noqa: F401
+from app.project.models import Project, ProjectItem  # noqa: F401
+from app.export.models import ExportRecord  # noqa: F401
+from app.ai_agent.models import AILog  # noqa: F401
+from app.search.models import SearchJob, DiscoveredWebsite  # noqa: F401
 
 # Alembic Config object
 config = context.config

@@ -17,8 +17,8 @@ import app.creator.models  # noqa
 import app.message.models  # noqa
 import app.campaign.models  # noqa
 import app.project.models  # noqa
-import app.export.models  # noqa
 import app.ai_agent.models  # noqa
+import app.search.models  # noqa
 from app.auth.router import router as auth_router
 from app.business.router import router as business_router
 from app.supplier.router import router as supplier_router
@@ -29,6 +29,7 @@ from app.campaign.router import router as campaign_router
 from app.project.router import router as project_router
 from app.export.router import router as export_router
 from app.ai_agent.router import router as ai_router
+from app.search.router import router as search_router
 
 settings = get_settings()
 
@@ -41,10 +42,8 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     print(f"[ENV] Environment: {settings.environment}")
     print(f"[CORS] CORS origins: {settings.cors_origins}")
 
-    # Automatically create database tables if they do not exist
-    async with engine.begin() as conn:
-        await conn.run_sync(Base.metadata.create_all)
-    print("[DB] Database tables initialized and ready!")
+    # Tables are managed via explicit Alembic migrations
+    print("[DB] Database tables managed via Alembic migrations.")
 
     yield
     # Shutdown
@@ -87,6 +86,7 @@ def create_app() -> FastAPI:
     app.include_router(project_router, prefix="/api")
     app.include_router(export_router, prefix="/api")
     app.include_router(ai_router, prefix="/api")
+    app.include_router(search_router, prefix="/api")
 
     # Health check
     @app.get("/api/health", tags=["Health"])
